@@ -1,0 +1,50 @@
+<!-- SNIPPET: Dark mode toggle (CSS variable + localStorage)
+     Cara pakai:
+     1) Tambahkan CSS :root dan [data-theme="dark"] di b:skin.
+     2) Taruh tombol di header.
+     3) Taruh script sebelum </body> (dibungkus CDATA).
+     Catatan: gunakan CSS custom property; nilai Theme Designer tetap default. -->
+
+<!-- CSS (masukkan ke b:skin) -->
+/*
+:root {
+  --bg: $(body.bg);
+  --text: $(body.text);
+  --muted: $(body.muted);
+  --surface: #ffffff;
+  --border: $(color.border);
+}
+html[data-theme='dark'] {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --surface: #111827;
+  --border: #334155;
+}
+body { background: var(--bg); color: var(--text); }
+.theme-toggle { background: transparent; border: 1px solid var(--border); color: inherit; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+*/
+
+<!-- MARKUP (taruh di header/nav) -->
+<button aria-label='Ganti tema' class='theme-toggle' id='theme-toggle' type='button'>🌓</button>
+
+<!-- SCRIPT (sebelum </body>) -->
+<script>//<![CDATA[
+(function () {
+  var key = 'theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  function apply(t) { root.setAttribute('data-theme', t); }
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  if (!saved) {
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  apply(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+//]]></script>

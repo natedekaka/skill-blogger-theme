@@ -1,0 +1,20 @@
+<!-- SNIPPET: Lazyload gambar di body post (fallback native + JS kecil)
+     Browser modern sudah mendukung loading="lazy". Snippet ini menambah
+     atribut loading="lazy" ke gambar di post-body yang belum memilikinya.
+     Jangan gunakan untuk gambar LCP/hero. -->
+
+<script>//<![CDATA[
+(function () {
+  var imgs = document.querySelectorAll('.post-body img:not([loading])');
+  for (var i = 0; i < imgs.length; i++) {
+    imgs[i].setAttribute('loading', 'lazy');
+    imgs[i].setAttribute('decoding', 'async');
+  }
+})();
+//]]></script>
+
+<!-- Catatan:
+- Untuk thumbnail listing, lebih baik set langsung di markup:
+  <img expr:src='...' expr:alt='...' loading='lazy'/>
+- Hindari lazyload pada gambar pertama/hero di atas fold.
+- resizeImage() tetap disarankan agar ukuran file sesuai. -->

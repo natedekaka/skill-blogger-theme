@@ -1,0 +1,17 @@
+<!-- SNIPPET: Tombol share tanpa JS berat (intent URL)
+     Taruh di halaman post (dalam postFull / di bawah body). -->
+
+<div class='share' aria-label='Bagikan'>
+  <span class='share-label'>Bagikan:</span>
+  <a class='share-btn' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url.canonical' rel='noopener' target='_blank'>Facebook</a>
+  <a class='share-btn' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url.canonical + &quot;&amp;text=&quot; + data:post.title.escaped' rel='noopener' target='_blank'>X</a>
+  <a class='share-btn' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title.escaped + &quot;%20&quot; + data:post.url.canonical' rel='noopener' target='_blank'>WhatsApp</a>
+  <a class='share-btn' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url.canonical + &quot;&amp;text=&quot; + data:post.title.escaped' rel='noopener' target='_blank'>Telegram</a>
+</div>
+
+<!-- CSS saran:
+.share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 20px 0; }
+.share-label { font-weight: 600; color: var(--muted); }
+.share-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: .9rem; color: var(--text); }
+.share-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+-->

@@ -1,0 +1,42 @@
+<!-- SNIPPET: Related posts berbasis label pertama (feed JSON Blogger)
+     Cara pakai: taruh <div id='related-posts'/> di halaman post (isPost),
+     dan script ini sebelum </body>. Butuh label pada post.
+     Catatan: memanggil /feeds/posts/default/-/LABEL?alt=json-in-script -->
+
+<b:if cond='data:view.isPost and data:post.labels'>
+  <div class='related' id='related-posts'>
+    <h2 class='widget-title'>Artikel terkait</h2>
+    <ul class='related-list' id='related-list'></ul>
+  </div>
+  <script>//<![CDATA[
+  (function () {
+    var list = document.getElementById('related-list');
+    if (!list) return;
+    var label = "<b:eval expr='data:post.labels.first.name.jsEscaped'/>";
+    var current = "<data:post.url.canonical.jsEscaped/>";
+    if (!label) return;
+    function render(json) {
+      var entries = (json.feed && json.feed.entry) || [];
+      var n = 0;
+      for (var i = 0; i < entries.length && n < 5; i++) {
+        var e = entries[i];
+        var href = '';
+        for (var j = 0; j < (e.link || []).length; j++) {
+          if (e.link[j].rel === 'alternate') { href = e.link[j].href; break; }
+        }
+        if (!href || href === current) continue;
+        var title = (e.title && e.title.$t) || 'Tanpa judul';
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = href; a.textContent = title;
+        li.appendChild(a); list.appendChild(li); n++;
+      }
+      if (!n) document.getElementById('related-posts').style.display = 'none';
+    }
+    window._relatedCb = render;
+    var s = document.createElement('script');
+    s.src = '/feeds/posts/default/-/' + encodeURIComponent(label) + '?alt=json-in-script&max-results=6&callback=_relatedCb';
+    document.body.appendChild(s);
+  })();
+  //]]></script>
+</b:if>

@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:js='false' b:defaultwidgetversion='2' b:layoutsVersion='3'
+      expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'
+      xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:view.title.escaped/></title>
+
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  <b:elseif cond='data:blog.metaDescription'/>
+    <meta expr:content='data:blog.metaDescription.escaped' name='description'/>
+  </b:if>
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
+
+  <!-- Open Graph dasar -->
+  <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:view.description.escaped' property='og:description'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' property='og:image'/>
+  </b:if>
+  <meta content='summary_large_image' name='twitter:card'/>
+
+  <b:skin><![CDATA[
+/* =====================
+   Variable definitions
+   ===================== */
+/*
+<Group description="Warna Dasar" selector="body">
+  <Variable name="body.bg" description="Latar Halaman" type="color" default="#ffffff" value="#ffffff"/>
+  <Variable name="body.text" description="Warna Teks" type="color" default="#1f2937" value="#1f2937"/>
+  <Variable name="body.muted" description="Teks Sekunder" type="color" default="#6b7280" value="#6b7280"/>
+  <Variable name="color.accent" description="Warna Aksen" type="color" default="#2563eb" value="#2563eb"/>
+  <Variable name="color.accent.text" description="Teks di Aksen" type="color" default="#ffffff" value="#ffffff"/>
+  <Variable name="color.border" description="Garis/Border" type="color" default="#e5e7eb" value="#e5e7eb"/>
+</Group>
+<Group description="Header dan Footer" selector=".site-header">
+  <Variable name="header.bg" description="Latar Header" type="color" default="#111827" value="#111827"/>
+  <Variable name="header.text" description="Teks Header" type="color" default="#f9fafb" value="#f9fafb"/>
+  <Variable name="footer.bg" description="Latar Footer" type="color" default="#f9fafb" value="#f9fafb"/>
+  <Variable name="footer.text" description="Teks Footer" type="color" default="#4b5563" value="#4b5563"/>
+</Group>
+<Group description="Tipografi" selector="body">
+  <Variable name="font.body" description="Font Body" type="font" default="normal normal 16px system-ui, -apple-system, Segoe UI, Roboto, sans-serif" value="normal normal 16px system-ui, -apple-system, Segoe UI, Roboto, sans-serif"/>
+  <Variable name="font.heading" description="Font Judul" type="font" default="bold normal 28px system-ui, -apple-system, Segoe UI, Roboto, sans-serif" value="bold normal 28px system-ui, -apple-system, Segoe UI, Roboto, sans-serif"/>
+</Group>
+<Group description="Ukuran" selector="body">
+  <Variable name="content.width" description="Lebar Konten" type="length" default="1100px" min="800px" max="1400px" value="1100px"/>
+</Group>
+*/
+
+:root {
+  --bg: $(body.bg);
+  --text: $(body.text);
+  --muted: $(body.muted);
+  --accent: $(color.accent);
+  --accent-text: $(color.accent.text);
+  --border: $(color.border);
+  --header-bg: $(header.bg);
+  --header-text: $(header.text);
+  --footer-bg: $(footer.bg);
+  --footer-text: $(footer.text);
+  --width: $(content.width);
+}
+
+/* Reset ringkas */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: $(font.body); line-height: 1.7; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { font: $(font.heading); line-height: 1.3; margin: 0 0 .6em; }
+p { margin: 0 0 1em; }
+
+/* Utilitas */
+.container { max-width: var(--width); margin: 0 auto; padding: 0 16px; }
+.skip-link { position: absolute; left: -9999px; top: auto; }
+.skip-link:focus { left: 8px; top: 8px; background: var(--accent); color: var(--accent-text); padding: 8px 12px; z-index: 1000; }
+
+/* Header */
+.site-header { background: var(--header-bg); color: var(--header-text); padding: 18px 0; }
+.site-header a { color: var(--header-text); }
+.brand .title { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.brand .description { margin: 4px 0 0; color: rgba(255,255,255,.8); font-size: .95rem; }
+.nav { margin-top: 12px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.nav a { opacity: .9; }
+.nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* Layout */
+.content { padding: 28px 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.main { min-width: 0; }
+.sidebar { min-width: 0; }
+
+/* Kartu post (listing) */
+.post-card { padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px solid var(--border); }
+.post-card .thumb { margin-bottom: 12px; border-radius: 8px; overflow: hidden; aspect-ratio: 16/9; background: #f3f4f6; }
+.post-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.post-card .card-title { font-size: 1.4rem; margin: 0 0 8px; }
+.post-card .card-title a { color: var(--text); }
+.post-card .card-title a:hover { color: var(--accent); text-decoration: none; }
+.meta { color: var(--muted); font-size: .9rem; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.snippet { color: #374151; margin: 0; }
+
+/* Post penuh */
+.post-title { font-size: 2rem; margin-bottom: 8px; }
+.post-body { margin-top: 18px; }
+.post-body h2 { font-size: 1.5rem; margin-top: 1.6em; }
+.post-body h3 { font-size: 1.2rem; margin-top: 1.3em; }
+.post-body ul, .post-body ol { padding-left: 1.4em; }
+.post-body blockquote { margin: 1em 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: #f9fafb; color: #374151; }
+.post-body pre { background: #111827; color: #f9fafb; padding: 14px; overflow: auto; border-radius: 8px; }
+.post-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+.labels { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.label { display: inline-block; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; color: var(--muted); }
+.label:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pagination a { display: inline-block; padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+.pagination a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* Sidebar */
+.widget { margin-bottom: 28px; }
+.widget-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+.widget ul { list-style: none; margin: 0; padding: 0; }
+.widget li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.widget li:last-child { border-bottom: 0; }
+
+/* Pencarian */
+.search-form { display: flex; gap: 8px; }
+.search-form input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font: inherit; color: var(--text); background: #fff; }
+.search-form button { padding: 10px 14px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-text); font: inherit; cursor: pointer; }
+
+/* Footer */
+.site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 24px 0; margin-top: 16px; border-top: 1px solid var(--border); font-size: .95rem; }
+.site-footer a { color: var(--footer-text); }
+
+/* 404 */
+.error-404 { padding: 40px 0; text-align: center; }
+.error-404 h1 { font-size: 2rem; }
+
+/* Responsif */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { order: 2; }
+}
+@media (max-width: 520px) {
+  .post-title { font-size: 1.6rem; }
+  .post-card .card-title { font-size: 1.2rem; }
+}
+]]></b:skin>
+</head>
+
+<body>
+  <b:class cond='data:view.isHomepage' name='is-home'/>
+  <b:class cond='data:view.isPost' name='is-post'/>
+  <b:class cond='data:view.isPage' name='is-page'/>
+  <b:class cond='data:view.isLabelSearch' name='is-label'/>
+  <b:class cond='data:view.isSearch and !data:view.isLabelSearch' name='is-search'/>
+  <b:class cond='data:view.isArchive' name='is-archive'/>
+  <b:class cond='data:view.isError' name='is-404'/>
+
+  <a class='skip-link' href='#main-wrap'>Loncat ke konten</a>
+
+  <header class='site-header'>
+    <div class='container'>
+      <b:section id='header' class='header' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='Header1' locked='true' title='Blog (Header)' type='Header' version='2'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'/>
+            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>false</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <div class='brand'>
+              <b:if cond='data:imagePlacement in ["REPLACE", "BEFORE_DESCRIPTION"]'>
+                <a expr:href='data:blog.homepageUrl'>
+                  <img expr:alt='data:title' expr:height='data:height' expr:src='data:sourceUrl' expr:width='data:width'/>
+                </a>
+              </b:if>
+              <b:if cond='data:imagePlacement != "REPLACE"'>
+                <div class='title'>
+                  <a expr:href='data:blog.homepageUrl'><data:title/></a>
+                </div>
+                <b:if cond='data:description'>
+                  <p class='description'><data:description/></p>
+                </b:if>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <nav class='nav' aria-label='Menu utama'>
+        <b:section id='nav' class='nav-section' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='PageList1' locked='false' title='Halaman' type='PageList' version='2'>
+            <b:widget-settings>
+              <b:widget-setting name='pageListJson'><![CDATA[{'home': {'href': '/', 'title': 'Beranda', 'position': 0}}]]></b:widget-setting>
+              <b:widget-setting name='homeTitle'>Beranda</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <ul>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.href'><data:link.title/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </nav>
+    </div>
+  </header>
+
+  <div class='content'>
+    <div class='container layout'>
+      <main class='main' id='main-wrap'>
+        <b:section id='main' class='main-section' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>true</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+              <b:if cond='data:view.isMultipleItems'>
+                <div class='post-list'>
+                  <b:loop values='data:posts' var='post'>
+                    <article class='post-card'>
+                      <b:if cond='data:post.featuredImage'>
+                        <div class='thumb'>
+                          <a expr:href='data:post.url' expr:title='data:post.title'>
+                            <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 800, "16:9")' loading='lazy'/>
+                          </a>
+                        </div>
+                      </b:if>
+                      <h2 class='card-title'>
+                        <a expr:href='data:post.url'><data:post.title/></a>
+                      </h2>
+                      <div class='meta'>
+                        <span class='author'><data:post.author.name/></span>
+                        <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                      </div>
+                      <p class='snippet'><b:eval expr='data:post.snippets.short snippet { length: 160 }'/></p>
+                    </article>
+                  </b:loop>
+                </div>
+                <b:include name='postPagination'/>
+              <b:else/>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post-full'>
+                    <h1 class='post-title'><data:post.title/></h1>
+                    <div class='meta'>
+                      <span class='author'><data:post.author.name/></span>
+                      <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                      <b:if cond='data:post.numberOfComments gt 0'>
+                        <span class='comments-count'><data:post.numberOfComments/> komentar</span>
+                      </b:if>
+                    </div>
+                    <div class='post-body'>
+                      <data:post.body/>
+                    </div>
+                    <b:if cond='data:post.labels'>
+                      <div class='labels' aria-label='Label'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='label' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                  </article>
+                  <b:include cond='data:view.isPost' name='postPagination'/>
+                  <b:include cond='data:post.allowComments' data='post' name='comments'/>
+                </b:loop>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='postPagination'>
+              <div class='pagination' aria-label='Navigasi halaman'>
+                <div class='newer'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a expr:href='data:newerPageUrl' rel='prev'>&#8592; Lebih baru</a>
+                  </b:if>
+                </div>
+                <div class='older'>
+                  <b:if cond='data:olderPageUrl'>
+                    <a expr:href='data:olderPageUrl' rel='next'>Lebih lama &#8594;</a>
+                  </b:if>
+                </div>
+              </div>
+            </b:includable>
+
+            <b:includable id='comments' var='post'>
+              <section class='comments' id='comments'>
+                <h2 class='widget-title'>Komentar</h2>
+                <b:if cond='data:post.numberOfComments gt 0'>
+                  <div class='comments-list'>
+                    <b:loop values='data:post.comments' var='comment'>
+                      <div class='comment' expr:id='data:comment.id'>
+                        <div class='comment-meta'>
+                          <strong class='comment-author'><data:comment.author/></strong>
+                          <span class='comment-time'><data:comment.timestamp/></span>
+                        </div>
+                        <div class='comment-body'><data:comment.body/></div>
+                      </div>
+                    </b:loop>
+                  </div>
+                </b:if>
+                <p class='comment-action'>
+                  <a expr:href='data:post.commentsUrl'>Tulis komentar</a>
+                </p>
+              </section>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <b:if cond='data:view.isError'>
+          <div class='error-404'>
+            <h1>Halaman tidak ditemukan</h1>
+            <p>Maaf, halaman yang kamu cari tidak ada.</p>
+            <p><a expr:href='data:blog.homepageUrl'>Kembali ke beranda</a></p>
+          </div>
+        </b:if>
+      </main>
+
+      <aside class='sidebar' id='sidebar-wrap' aria-label='Sidebar'>
+        <b:section id='sidebar' class='sidebar-section' showaddelement='yes'>
+          <b:widget id='BlogSearch1' locked='false' title='Cari' type='BlogSearch' version='2'>
+            <b:includable id='main'>
+              <div class='widget search-widget'>
+                <h2 class='widget-title'><data:title/></h2>
+                <form class='search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
+                  <input aria-label='Kata kunci' expr:value='data:view.isSearch ? data:view.search.query : &quot;&quot;' name='q' placeholder='Cari tulisan...'/>
+                  <button type='submit'>Cari</button>
+                </form>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='Label1' locked='false' title='Label' type='Label' version='2'>
+            <b:includable id='main'>
+              <b:if cond='data:labels'>
+                <div class='widget label-widget'>
+                  <h2 class='widget-title'><data:title/></h2>
+                  <ul>
+                    <b:loop values='data:labels' var='label'>
+                      <li>
+                        <a expr:href='data:label.url'><data:label.name/></a>
+                        <b:if cond='data:showFreqNumbers'> (<data:label.count/>)</b:if>
+                      </li>
+                    </b:loop>
+                  </ul>
+                </div>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </aside>
+    </div>
+  </div>
+
+  <footer class='site-footer'>
+    <div class='container'>
+      <b:section id='footer' class='footer-section' showaddelement='yes'>
+        <b:widget id='HTML1' locked='false' title='Footer' type='HTML' version='2'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<p>&#169; <span class='year'></span> Blog ini. Dibuat dengan Blogger.</p>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div class='widget footer-note'>
+              <data:content/>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+  </footer>
+
+  <script>//<![CDATA[
+    (function () {
+      var y = document.querySelector('.year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  //]]></script>
+</body>
+</html>

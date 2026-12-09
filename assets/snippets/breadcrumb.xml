@@ -1,0 +1,38 @@
+<!-- SNIPPET: Breadcrumb sederhana
+     Taruh di atas judul post/page. -->
+
+<b:if cond='!data:view.isHomepage'>
+  <nav class='breadcrumb' aria-label='Breadcrumb'>
+    <a expr:href='data:blog.homepageUrl'>Beranda</a>
+    <b:if cond='data:view.isPost'>
+      <b:if cond='data:post.labels'>
+        <span class='sep'>/</span>
+        <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+      </b:if>
+      <span class='sep'>/</span>
+      <span class='current'><data:post.title/></span>
+    <b:elseif cond='data:view.isPage'/>
+      <span class='sep'>/</span>
+      <span class='current'><data:view.title/></span>
+    <b:elseif cond='data:view.isLabelSearch'/>
+      <span class='sep'>/</span>
+      <span class='current'>Label: <data:view.search.label/></span>
+    <b:elseif cond='data:view.isSearch'/>
+      <span class='sep'>/</span>
+      <span class='current'>Cari: <data:view.search.query/></span>
+    <b:elseif cond='data:view.isArchive'/>
+      <span class='sep'>/</span>
+      <span class='current'>Arsip</span>
+    <b:elseif cond='data:view.isError'/>
+      <span class='sep'>/</span>
+      <span class='current'>404</span>
+    </b:if>
+  </nav>
+</b:if>
+
+<!-- CSS saran:
+.breadcrumb { font-size: .9rem; color: var(--muted); margin-bottom: 10px; }
+.breadcrumb a { color: var(--muted); }
+.breadcrumb .sep { margin: 0 6px; color: #9ca3af; }
+.breadcrumb .current { color: var(--text); }
+-->

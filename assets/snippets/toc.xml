@@ -1,0 +1,39 @@
+<!-- SNIPPET: Table of Contents otomatis (dari h2/h3 di .post-body)
+     Cara pakai: taruh <div id='toc'></div> di postFull (halaman item),
+     dan script ini sebelum </body>. Tampil hanya jika ada heading. -->
+
+<div class='toc' id='toc' aria-label='Daftar isi'></div>
+
+<script>//<![CDATA[
+(function () {
+  var toc = document.getElementById('toc');
+  var body = document.querySelector('.post-body');
+  if (!toc || !body) return;
+  var heads = body.querySelectorAll('h2, h3');
+  if (!heads.length) { toc.style.display = 'none'; return; }
+  var title = document.createElement('p');
+  title.className = 'toc-title';
+  title.textContent = 'Daftar isi';
+  var list = document.createElement('ul');
+  list.className = 'toc-list';
+  heads.forEach(function (h, i) {
+    if (!h.id) h.id = 'toc-' + (i + 1);
+    var li = document.createElement('li');
+    li.className = 'toc-item toc-' + h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  toc.appendChild(title);
+  toc.appendChild(list);
+})();
+//]]></script>
+
+<!-- CSS saran:
+.toc { border: 1px solid var(--border); padding: 14px 16px; border-radius: 8px; margin: 16px 0; background: #fafafa; }
+.toc-title { font-weight: 700; margin: 0 0 8px; }
+.toc-list { margin: 0; padding-left: 18px; }
+.toc-item.toc-h3 { margin-left: 14px; font-size: .95em; }
+-->

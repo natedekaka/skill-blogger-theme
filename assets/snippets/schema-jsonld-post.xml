@@ -1,0 +1,38 @@
+<!-- SNIPPET: JSON-LD BlogPosting (taruh di <head>, hanya halaman post) -->
+
+<b:if cond='data:view.isPost'>
+  <b:loop values='data:posts' var='post'>
+    <script type='application/ld+json'>
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "<data:post.title.jsEscaped/>",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "<data:post.url.canonical.jsEscaped/>"
+      },
+      <b:if cond='data:post.featuredImage'>
+      "image": "<data:post.featuredImage.jsEscaped/>",
+      </b:if>
+      "datePublished": "<data:post.date.iso8601/>",
+      <b:if cond='data:post.lastUpdated.iso8601'>
+      "dateModified": "<data:post.lastUpdated.iso8601/>",
+      </b:if>
+      "author": {
+        "@type": "Person",
+        "name": "<data:post.author.name.jsEscaped/>"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "<data:blog.title.jsEscaped/>"
+      },
+      "description": "<data:view.description.jsEscaped/>"
+    }
+    </script>
+  </b:loop>
+</b:if>
+
+<!-- Catatan:
+- Pastikan tidak ada koma trailing yang membuat JSON tidak valid ketika
+  field opsional (image/dateModified) tidak ada. Sesuaikan kondisional.
+- Uji dengan Rich Results Test / Schema Markup Validator setelah dipasang. -->
