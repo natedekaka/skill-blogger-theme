@@ -38,6 +38,24 @@ Aturan:
   `default` dan `value`.
 - `selector` di Group memberi konteks area yang dipengaruhi (informasional).
 
+### Penting: `$(...)` hanyalah di dalam `b:skin`
+
+- Sintaks `$(nama.variabel)` diproses oleh engine Blogger, **hanya** di dalam
+  `<b:skin>`. Jika digunakan di file CSS eksternal atau di blok `<b:template-skin>`,
+  akan tidak bekerja dan nilai akan tampak literal.
+- Untuk diekspos sebagai CSS custom property di luar `b:skin`, duplikakan:
+  ```css
+  :root {
+    --bg: $(body.background);
+    --text: $(body.text.color);
+  }
+  body { background: var(--bg); color: var(--text); }
+  ```
+- **Jangan pernah** pakai `$var` legacy (seperti `$bgcolor`) di variabel
+  modern Blogger. Gunakan `$(body.background)` sesuai konvensi terbaru.
+- Catatan: dokumentasi lama masih merujuk `$bgcolor`, tapi sintaks baku
+  sekarang adalah `$(body.background)`.
+
 ## 2. Memakai variabel di CSS
 
 Gunakan sintaks `$(nama.variabel)` di dalam `b:skin`:

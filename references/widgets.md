@@ -4,8 +4,8 @@
 
 | Type | Kegunaan | Catatan |
 |---|---|---|
-| `Blog` | Menampilkan posting (listing + item) | **Wajib**. Biasanya `id='Blog1' locked='true'`. Jantung tema. |
-| `Header` | Judul/logo & deskripsi blog | Biasanya `Header1`. |
+| `Blog` | Menampilkan posting (listing + item) | **Wajib**. Biasanya `id='Blog1' locked='true'`. Jantung tema. **Wajib pakai `version='2'`**. |
+| `Header` | Judul/logo & deskripsi blog | Biasanya `Header1`. **Wajib pakai `version='2'`**. |
 | `BlogSearch` | Form pencarian | Gunakan `data:blog.searchUrl`. |
 | `Label` | Daftar label/kategori | Bisa cloud/list. |
 | `PopularPosts` | Post populer | Punya opsi thumbnail/snippet. |
@@ -19,6 +19,8 @@
 | `ContactForm` | Form kontak | Butuh konfigurasi Blogger. |
 | `FeaturedPost` | Post unggulan | |
 | `Attribution` | Atribusi Blogger | Sering ada di footer. |
+
+**Aturan versi:** semua widget yang support fitur modern seharusnya pakai `version='2'`. Widget versi 1 masih berfunc tapi tidak akan memperoleh fitur baru seperti `b:include data='{...}' name='responsiveImage'`.
 
 Aturan: satu `Blog` per halaman (praktis). Widget lain boleh beberapa.
 
@@ -84,11 +86,13 @@ Widget `Blog` versi 2 memiliki includable default yang banyak. Dua pendekatan:
 Pola override terarah (disarankan): override hanya `post`/`main` seperlunya,
 pertahankan pemanggilan includable komentar/pagination bawaan bila memungkinkan.
 
+**Catatan Penting (`b:defaultmarkup`):** bila ingin *patch* selective tanpa menulis seluruh includable, gunakan `<b:defaultmarkup type='Blog'> ... </b:defaultmarkup>` di dalam widget. Bagian yang tidak ditulis tetap pakai default Blogger.
+
 Kerangka override minimal (konseptual):
 
 ```xml
 <b:widget id='Blog1' locked='true' title='Postingan' type='Blog' version='2'>
-  <b:includable id='main' var='this'>
+  <b:defaultmarkup type='Blog'>
     <b:if cond='data:view.isMultipleItems'>
       <div class='post-list'>
         <b:loop values='data:posts' var='post'>
@@ -102,40 +106,7 @@ Kerangka override minimal (konseptual):
         <b:include name='comments' data='post'/>
       </b:loop>
     </b:if>
-  </b:includable>
-
-  <b:includable id='postCard' var='post'>
-    <article class='card'>
-      <b:if cond='data:post.featuredImage'>
-        <a expr:href='data:post.url'>
-          <img class='card-thumb' expr:src='resizeImage(data:post.featuredImage, 600, "16:9")' expr:alt='data:post.title' loading='lazy'/>
-        </a>
-      </b:if>
-      <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
-      <p class='card-snippet'><data:post.snippet/></p>
-    </article>
-  </b:includable>
-
-  <b:includable id='postFull' var='post'>
-    <article class='post'>
-      <h1 class='post-title'><data:post.title/></h1>
-      <div class='post-meta'>
-        <span class='author'><data:post.author.name/></span>
-        <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
-      </div>
-      <div class='post-body'><data:post.body/></div>
-      <b:include name='postLabels' data='post'/>
-    </b:includable>
-
-  <b:includable id='postLabels' var='post'>
-    <b:if cond='data:post.labels'>
-      <div class='labels'>
-        <b:loop values='data:post.labels' var='label'>
-          <a class='label' expr:href='data:label.url' rel='tag'><data:label.name/></a>
-        </b:loop>
-      </div>
-    </b:if>
-  </b:includable>
+  </b:defaultmarkup>
 </b:widget>
 ```
 
@@ -166,7 +137,7 @@ mati (progressive enhancement), atau gunakan CSS-only fallback.
 - **Share perluasan:** copy-link, native share, LinkedIn — `share-buttons-extra.xml`.
 - **TOC:** bangun dari heading `h2/h3`, satu heading, smooth scroll, scroll-margin — `toc.xml`.
 - **Accordion + ARIA + keyboard** — `accordion-aria.xml`; perbaiki `.lenght` → `.length`.
-- **FAQ schema.org FAQPage** dari accordion/details/FAQ di `.post-body` — `faq-schema-jsonld.xml`.
+- **FAQ schema.org FAQPage** dari accordion/details/FAQ di `.post.body` — `faq-schema-jsonld.xml`.
 - **Reading progress** bar scroll — `reading-progress.xml`.
 - **Print button + `@media print`** — `print-button.xml`.
 - **Responsive table wrapping + auto lazy iframe** — `responsive-table-lazy-iframe.xml`.
@@ -181,3 +152,19 @@ mati (progressive enhancement), atau gunakan CSS-only fallback.
 - Saat menambah widget baru di tema, beri `id` unik yang belum dipakai.
 - Jangan andalkan nomor id berurutan rapat; bentrok id menyebabkan error saat
   pasang tema.
+
+### Catatan `responsiveImage` snippet
+
+Pola standar untuk gambar unggulan (di dalam includable/postCard):
+
+```xml
+<b:include data='{ image: data:post.featuredImage, imageSizes: [32, 64, 128, 256], imageRatio: "1:1" }' name='responsiveImage'/>
+```
+
+Atau dengan `sourceSizes` dan `enhancedSourceset` (Contempo style):
+
+```xml
+<b:include data='{ image: data:post.featuredImage, imageSizes: [256, 512, 945, 1684], imageRatio: "945:600", sourceSizes: "(min-width: 954px) 842px, (min-width: 801px) calc(100vw - 112px), calc(100vw - 64px)", enhancedSourceset: data:highRes }' name='responsiveImage'/>
+```
+
+Pastikan `data:post.featuredImage` dicek dulu dengan `b:if cond='data:post.featuredImage'` sebelum memanggil `responsiveImage`.

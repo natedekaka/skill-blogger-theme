@@ -113,6 +113,7 @@
 ## 4. Catatan "hanya bisa diuji di Blogger"
 
 Hal-hal ini tidak bisa diverifikasi 100% secara lokal:
+- Refer status terbaru ke `references/platform-status.md` untuk gambar, API, dan fitur platform Blogger.
 - Render akhir includable default Blogger.
 - Perilaku komentar login/threaded.
 - Data gadget (PopularPosts/Archive) yang nyata.

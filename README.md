@@ -33,9 +33,10 @@ Skill ini bersifat universal (bisa dipasang di PC/laptop mana pun) dan dirancang
 │   ├── widgets.md                  # Widget & pola layout
 │   ├── theme-designer-vars.md      # Variable definitions (Theme Designer)
 │   ├── seo-performance.md          # SEO & performa
-│   └── troubleshooting.md          # Error umum & checklist verifikasi
+│   ├── troubleshooting.md          # Error umum & checklist verifikasi
+│   └── platform-status.md          # Status platform Blogger (last verified) — BARU
 ├── templates/
-│   └── starter-minimal.xml         # Kerangka tema minimal yang valid
+│   └── starter-minimal.xml         # Kerangka tema minimal yang valid (ditengahi atribut root modern)
 └── assets/
     └── snippets/                   # Potongan fitur siap pakai
         ├── dark-mode.xml
@@ -45,6 +46,13 @@ Skill ini bersifat universal (bisa dipasang di PC/laptop mana pun) dan dirancang
         ├── share-buttons.xml
         ├── lazyload-images.xml
         └── schema-jsonld-post.xml
+        ├── accordion-aria.xml
+        ├── faq-schema-jsonld.xml
+        ├── print-button.xml
+        ├── reading-progress.xml
+        ├── responsive-table-lazy-iframe.xml
+        ├── share-buttons-extra.xml
+        └── social-links.xml
 ```
 
 ## Prasyarat
@@ -72,7 +80,7 @@ Selesai. Lalu **mulai ulang / reload session agent** Anda agar skill terbaca.
 ### Opsi B — Pakai skrip pemasang (Linux / macOS)
 
 ```bash
-git clone https://github.com/natedekaka/skill-blogger-theme.git
+git clone https://github.com/natedekaka/skill-blogger-theme
 cd skill-blogger-theme
 ./install.sh
 ```
@@ -91,7 +99,7 @@ git clone https://github.com/natedekaka/skill-blogger-theme.git $env:USERPROFILE
 Atau pakai skrip pemasang:
 
 ```powershell
-git clone https://github.com/natedekaka/skill-blogger-theme.git
+git clone https://github.com/natedekaka/skill-blogger-theme
 cd skill-blogger-theme
 .\install.ps1
 ```

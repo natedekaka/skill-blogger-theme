@@ -55,38 +55,58 @@ meta standar otomatis.
 <b:loop values='data:posts' var='post'> ... </b:loop>
 ```
 
-| Tag | Isi |
-|---|---|
-| `data:post.id` | id post |
-| `data:post.title` | judul |
-| `data:post.body` | isi HTML penuh |
-| `data:post.snippet` | ringkasan teks |
-| `data:post.url` | URL post |
-| `data:post.link` / `data:post.url.canonical` | URL kanonik |
-| `data:post.date` | tanggal terformat |
-| `data:post.lastUpdated` | tanggal diperbarui |
-| `data:post.author.name` | nama penulis |
-| `data:post.author.profileUrl` | URL profil penulis |
-| `data:post.author.authorPhoto.image` | foto penulis |
-| `data:post.thumbnailUrl` | URL thumbnail (bisa kosong) |
-| `data:post.featuredImage` | gambar unggulan |
-| `data:post.labels` | daftar label (loop) |
-| `data:post.numberOfComments` | jumlah komentar |
-| `data:post.hasComments` | ada komentar? |
-| `data:post.allowComments` | komentar diizinkan? |
-| `data:post.commentsUrl` | URL komentar |
-| `data:post.labels` | label (loop: `label.name`, `label.url`) |
+| Tag | Isi | Catatan |
+|---|---|---|
+| `data:post.id` | id post | — |
+| `data:post.title` | judul | — |
+| `data:post.body` | isi HTML penuh | — |
+| `data:post.snippet` | ringkasan teks | — |
+| `data:post.url` | URL post | — |
+| `data:post.link` / `data:post.url.canonical` | URL kanonik | — |
+| `data:post.date` | tanggal terformat | — |
+| `data:post.lastUpdated` | tanggal diperbarui | — |
+| `data:post.author.name` | nama penulis | — |
+| `data:post.author.profileUrl` | URL profil penulis | — |
+| `data:post.author.authorPhoto.image` | foto penulis | — |
+| `data:post.thumbnailUrl` | URL thumbnail (bisa kosong) | — |
+| `data:post.featuredImage` | **gambar unggulan (objek)** | **Bukan string plain**. Properti: `.isYoutube`, `.youtubeMaxResDefaultUrl`, `.url`, `.width`, `.height`. Gunakan includable `responsiveImage` atau `resizeImage()`. Selalu sediakan `b:else` fallback. |
+| `data:post.labels` | daftar label (loop) | — |
+| `data:post.numberOfComments` | jumlah komentar | — |
+| `data:post.hasComments` | ada komentar? | — |
+| `data:post.allowComments` | komentar diizinkan? | — |
+| `data:post.commentsUrl` | URL komentar | — |
+| `data:post.labels` | label (loop: `label.name`, `label.url`) | — |
 
-Thumbnail dengan ukuran tertentu:
+### Thumbnail dengan ukuran & `resizeImage`
+
+> **Penting:** `data:post.featuredImage` adalah objek, bukan string langsung.
+> Gunakan properti spesifik sesuai jenis gambar.
+
+**Bila gambar biasa (bukan YouTube):**
 ```xml
-<!-- resizeImage(url, size, ratio) ; ratio "1:1" utk kotak, "4:3" dst. -->
+<!-- ukuran standar -->
 <img expr:src='resizeImage(data:post.featuredImage, 800, "16:9")'
-     expr:alt='data:post.title'/>
-<!-- fallback bila tak ada gambar -->
-<b:if cond='data:post.featuredImage'>
-  <img expr:src='resizeImage(data:post.featuredImage, 600, "4:3")' expr:alt='data:post.title'/>
+     expr:alt='data:post.title' loading='lazy'/>
+```
+
+**Bila gambar YouTube:**
+```xml
+<b:with value='data:post.featuredImage.isYoutube' var='isYt'/>
+<b:if cond='var.isYt'>
+  <img expr:src='resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 945, "945:600")'
+       expr:alt='data:post.title' loading='lazy'/>
 <b:else/>
-  <img src='https://via.placeholder.com/600x450?text=No+Image' alt='No image'/>
+  <img expr:src='resizeImage(data:post.featuredImage, 800, "16:9")'
+       expr:alt='data:post.title' loading='lazy'/>
+</b:if>
+```
+
+**Fallback bila tak ada gambar:**
+```xml
+<b:if cond='data:post.featuredImage'>
+  <img expr:src='resizeImage(data:post.featuredImage, 600, "4:3")' expr:alt='data:post.title' loading='lazy'/>
+<b:else/>
+  <img src='https://via.placeholder.com/600x450?text=No+Image' alt='No image' loading='lazy'/>
 </b:if>
 ```
 
@@ -163,15 +183,54 @@ expr:class='data:post.featuredImage ? "has-thumb" : "no-thumb"'
 <!-- cek ada label -->
 <b:if cond='data:post.labels'> ... </b:if>
 
-<!-- resize gambar -->
-resizeImage(data:post.featuredImage, 1200, "16:9")
+<!-- resize gambar — hati-hati: data:post.featuredImage adalah objek -->
+<b:if cond='data:post.featuredImage'>
+  <b:if cond='data:post.featuredImage.isYoutube'>
+    resizeImage(data:post.featuredImage.youtubeMaxResDefaultUrl, 945, "945:600")
+  <b:else/>
+    resizeImage(data:post.featuredImage, 800, "16:9")
+  </b:if>
+</b:if>
 
 <!-- escape untuk atribut/JS -->
 data:post.title.escaped
 data:post.title.jsEscaped
 ```
 
-## 8. `b:message` (i18n)
+## 8. `b:eval` dan `b:with` (efek/alias)
+
+```xml
+<!-- b:with: alias data (aman, tidak menimpa variabel luar) -->
+<b:with value='data:post.labels' var='labels'>
+  <b:loop values='var.labels' var='label'>
+    <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+  </b:loop>
+</b:with>
+
+<!-- b:eval: evaluate ekspresi (hati-hati; bisa menimpa variabel) -->
+<b:eval expr='data:post.title + " - " + data:blog.title' var='pageTitle'/>
+```
+
+Catatan:
+- `b:with` digunakan untuk merename/alias data konteks tanpa mengubah struktur nested.
+- `b:eval` mengevaluasi ekspresi string; gunakan dengan hati-hati karena bisa menimpa variabel lingkungan. Gunakan `b:with` jika hanya butuh alias data.
+
+## 9. `b:switch` / `b:case` / `b:default`
+
+```xml
+<b:switch cond='data:view.pageType'>
+  <b:case cond='data:view.isHomepage'>
+    ... tampilan beranda ...
+  <b:case cond='data:view.isPost'>
+    ... tampilan post tunggal ...
+  <b:default/>
+    ... lainnya ...
+</b:switch>
+```
+
+Digunakan untuk kondisional multi-way di dalam XML Layout. Tergantung kondisi `cond`.
+
+## 10. `b:message` (i18n)
 
 Blogger menyediakan pesan lokal:
 ```xml
