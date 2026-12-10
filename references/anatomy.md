@@ -171,3 +171,47 @@ Pola berguna untuk styling per-halaman:
   ubah seperlunya.
 - Uji render di Blogger sungguhan: pratinjau lokal hanya memvalidasi XML, bukan
   output akhir engine Blogger.
+
+
+## 8. Mengedit template secara terprogram (aman)
+
+### Line endings
+- Blogger templates banyak memakai **CRLF (`\r\n`)**. Backup dulu
+  (`nama.backup.xml`); restore + re-apply kalau diff jadi seluruh file.
+- Saat mengedit dengan Python:
+  ```python
+  with open(path, encoding='utf-8', newline='') as f: s = f.read()
+  # ... replacements ...
+  with open(path, 'w', encoding='utf-8', newline='') as f: f.write(s)
+  ```
+  Kalau perlu normalisasi, hanya `(?<!\r)\n` → `\r\n`, jangan replace `\n`
+  polos kalau file sudah CRLF (dapat jadi `\r\r\n`). Kalau file LF, jangan
+  konversi ke CRLF tanpa perlu.
+- Pastikan no-op diff: `diff backup modified` harus hanya menampilkan perubahan
+  yang dimaksud. Full-file diff sering hanya karena line-ending.
+- Inserted `\n` di dalam string kalau file CRLF, konversi `eol()`:
+  `def eol(x): return x.replace('\n', '\r\n')`. 
+
+### Tempat sisipkan
+- **CSS `b:skin`:** sisipkan sebelum penutup `]]></b:skin>`. Sesuaikan `\n`
+  vs `\r\n`. 
+- **Body akhir Blogger:** Blogger menyimpan penutup dalam bentuk
+  `&lt;!--</body>--&gt;&lt;/body&gt;`. Sisipkan **sebelum**
+  `&lt;!--</body>--&gt;&lt;/body&gt;`. 
+  - **Jangan** pakai `s.rfind('</body>')` buta — bisa menyasar `</body>` yang
+    berada di dalam `&lt;!--...--&gt;`. 
+  - Bentuk `&lt;!--</body>--&gt;` adalah escaped `<!--</body>-->`. Blogger
+    mengeluarkan `<!--</body>--></body>`. 
+  - Seluruh `<html>...` kadang dibungkus `<b:with>`. 
+- Cek `repr(s[-300:])` atau `repr(s[i-50:i+100])`. 
+
+### Discovery struktur template
+- `<b:widget id='Blog1'>...</b:widget>` di template simpanan bisa **kosong**
+  (default Blogger akan mengisi); jangan menilai includable hanya dengan scan
+  di dalam `Blog1`. 
+- Custom includables widget `Blog` sering berada di
+  **`<b:defaultmarkup type='Blog'>`**. Patch `singlePost`, `staticPage`,
+  `postBodySingle`, `shareButtons`, `postMetaSingle`, `postTitleSingle`, dll. 
+- Widget `HTML` di template simpanan sering tidak membawa `<data:content>`
+  content; user mengisi di Tata Letak. Slot `HTML1` kosong + `<data:content/>`
+  harus tetap dipertahankan. 

@@ -1,0 +1,103 @@
+<!-- SNIPPET: Share buttons perluasan — copy-link, native share, LinkedIn.
+Taruh di halaman post/page; append ke container #share-btns kalau ada, atau render sendiri.
+
+Icons kalau pakai iconfont Blogger tema: icon-copy / icon-checkmark / icon-share / icon-linkedin.
+Fallback ikon teks bila tidak ada.
+
+Data URL artikel: di Blogger share includable bawaan `blogPostUrl` = data:blog.canonicalUrl.
+URL fallback `link[rel=canonical]`. -->
+
+<div class='share-extra' aria-label='Bagikan perluasan' id='share-extra'></div>
+
+<script>//<![CDATA[
+(function () {
+  var container = document.getElementById('share-extra');
+  /* Kalau template punya #share-btns, lebih baik append ke sana:
+     var target = document.getElementById('share-btns') || container; */
+  var target = document.getElementById('share-btns') || container;
+  if (!target) return;
+
+  function canonicalUrl() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link && link.href) return link.href;
+    return window.location.href;
+  }
+  function shareUrl() {
+    if (typeof blogPostUrl !== 'undefined' && blogPostUrl) return blogPostUrl;
+    return canonicalUrl();
+  }
+  function shareTitle() {
+    if (typeof blogPostTitle !== 'undefined' && blogPostTitle) return blogPostTitle;
+    return document.title || '';
+  }
+  function makeButton(className, label, iconClass, textFallback) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = className;
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.rel = 'nofollow noreferrer';
+    var ico = document.createElement('i');
+    ico.className = iconClass;
+    ico.setAttribute('aria-hidden', 'true');
+    btn.appendChild(ico);
+    return btn;
+  }
+  function showCopied(btn) {
+    var originalIco = btn.querySelector('i');
+    var originalClass = originalIco ? originalIco.className : '';
+    if (originalIco) originalIco.className = 'icon-checkmark';
+    btn.classList.add('copied');
+    btn.setAttribute('aria-label', 'Tersalin');
+    window.setTimeout(function () {
+      if (originalIco) originalIco.className = originalClass || 'icon-copy';
+      btn.classList.remove('copied');
+      btn.setAttribute('aria-label', 'Salin tautan');
+    }, 1500);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* copy-link */
+  var copyBtn = makeButton('copy-link', 'Salin tautan', 'icon-copy');
+  copyBtn.addEventListener('click', function () {
+    var url = shareUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { showCopied(copyBtn); }, function () { fallbackCopy(url); showCopied(copyBtn); });
+    } else { fallbackCopy(url); showCopied(copyBtn); }
+  });
+  target.appendChild(copyBtn);
+
+  /* native share */
+  var nativeBtn = makeButton('native-share', 'Bagikan', 'icon-share');
+  nativeBtn.addEventListener('click', function () {
+    var data = { title: shareTitle(), url: shareUrl() };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else { fallbackCopy(data.url); showCopied(copyBtn); }
+  });
+  target.appendChild(nativeBtn);
+
+  /* LinkedIn */
+  var linkedinBtn = makeButton('linkedin', 'Bagikan di LinkedIn', 'icon-linkedin');
+  linkedinBtn.addEventListener('click', function () {
+    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl()), '_blank', 'width=600,height=600');
+  });
+  target.appendChild(linkedinBtn);
+})();
+//]]></script>
+
+<!-- CSS saran:
+#share-container #share-btns button.linkedin:hover { background-color:#0a66c2; }
+#share-container #share-btns button.copy-link:hover, #share-container #share-btns button.native-share:hover { background-color: var(--color-scheme-bg); }
+#share-container #share-btns button.copy-link.copied { background-color:#16a34a; }
+.share-extra { display:flex; gap:8px; flex-wrap:wrap; margin:1em 0; }
+-->

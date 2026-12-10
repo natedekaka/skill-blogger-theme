@@ -1,0 +1,29 @@
+<!-- SNIPPET: Print button + @media print (halaman postingan/page) -->
+
+<!-- MARKUP (di bawah body post atau meta) -->
+<div class='post-print print-hide'>
+  <button class='print-btn' id='print-btn' type='button' aria-label='Cetak artikel'>Cetak</button>
+</div>
+
+<!-- CSS -->
+<!--
+.post-print { margin:2.5rem 0; }
+.print-btn { display:inline-flex; align-items:center; padding:8px 16px; border-radius:6px; border:1px solid currentColor; background:transparent; color:inherit; font:inherit; font-weight:700; cursor:pointer; }
+
+@media print {
+  body { background:#fff !important; color:#000 !important; }
+  header, footer, nav, aside, #share-container, .post-print, .print-btn, .back-to-top, .print-hide, [id^='iklan-'], #matched-content { display:none !important; }
+  .post-body img { max-width:100% !important; }
+  h1,h2,h3,h4 { break-after:avoid; }
+  p,li { orphans:3; widows:3; }
+  pre, blockquote, table, figure, img { break-inside:avoid; }
+}
+-->
+
+<!-- SCRIPT -->
+<script>//<![CDATA[
+(function () {
+  var btn = document.getElementById('print-btn');
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+//]]></script>

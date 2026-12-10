@@ -120,3 +120,37 @@ Hal-hal ini tidak bisa diverifikasi 100% secara lokal:
 - Redirect/canonical bawaan Blogger.
 
 Selalu laporkan ini ke pengguna saat menyerahkan tema.
+
+
+## 5. Pitfalls terverifikasi
+
+- **Full-file diff padahal hanya menambah.** Line-ending CRLF→LF oleh Python
+  `read/write`. Restore backup + re-apply preserving `newline=''`, `\r\n`.
+  Normalisasi hanya bare LF (`(?<!\r)\n` → `\r\n`). 
+- **Skrip tidak jalan / hilang karena salah tempat.** Salah insert sebelum
+  `</body>`, `</body>`, `</b:section>`, atau di dalam `&lt;!--...--&gt;`.
+  Cari anchor asli `&lt;!--</body>--&gt;&lt;/body&gt;`; sisipkan sebelum itu.
+  Gunakan `grep -n id='print-btn'` + `xmllint`. 
+- **`.lenght`.** Typo accordion minified; perbaiki `.lenght` → `.length`. 
+- **`querySelectorAll(".post-body h2, h3")`.** Komma tanpa re-scope matches `h3`
+  di luar `.post-body`. Pakai `.post-body h2, .post-body h3`. Untuk
+  `tocHeading='h2, h3'`, bangun `i.split(',').map(...).join(',')`. 
+- **TOC h2 + h3 `querySelectorAll('.post-body ' + i)`.** Tidak otomatis
+  meng-scope komma. 
+- **Share URL.** `data:blog.canonicalUrl` = URL halaman saat ini;
+  `data:blog.canonicalHomepageUrl` = homepage. Blogger `blogPostUrl` di share
+  includable yang benar adalah `data:blog.canonicalUrl`. 
+- **`xmllint` namespace error.** `Namespace prefix b for ... is not defined`
+  sering cuma namespace check; `xmllint --noout file 2>/dev/null; echo $?` untuk
+  lihat exit; pastikan XML well-formed. **Jangan** menghapus namespace Blogger
+  yang memang di-inject Blogger. Untuk template standar, namespace `xmlns`,
+  `xmlns:b`, `xmlns:data`, `xmlns:expr` sebaiknya ada, tapi beberapa template
+  Blogger valid tetap mengandalkan Blogger. 
+- **Raw `&` check di CDATA.** `&`, `<`, `>` di dalam `<![CDATA[ ... ]]>`
+  (JS/CSS) tidak perlu `&amp;`. Cek raw `&` harus menghapus CDATA terlebih
+  dahulu. 
+- **FAQ scan.** Pola accordion template `.accordion-toggle` +
+  `.accordion-content`; nextElementSibling. FAQPage hanya emit kalau Q&A
+  ditemukan; hindari schema kosong. 
+- **Social links placeholder.** `href='#'` harus diganti user; jangan
+  memasukkan profil sosial pribadi pihak ketiga. 

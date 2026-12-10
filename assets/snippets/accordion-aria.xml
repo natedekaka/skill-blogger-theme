@@ -1,0 +1,73 @@
+<!-- SNIPPET: Accordion + ARIA + keyboard + typo fix (.lenght -> .length)
+
+Markup (bisa di body post):
+<div class='accordion-container'>
+  <div class='accordion-toggle'>Pertanyaan?</div>
+  <div class='accordion-content'><p>Jawaban.</p></div>
+</div>
+
+CSS:
+.accordion-content { overflow:hidden; max-height:0; transition:max-height .3s ease; }
+.accordion-content p { margin:0; padding:8px 0; }
+@media (prefers-reduced-motion: reduce) { .accordion-content { transition:none; } }
+-->
+
+<script>//<![CDATA[
+(function () {
+  var containers = document.querySelectorAll('.accordion-container');
+  if (!containers.length) return;
+  var toggleClass = 'accordion-toggle';
+  var activeClass = 'active';
+  var uid = 0;
+
+  function closePanel(toggle) {
+    var panel = toggle.nextElementSibling;
+    toggle.classList.remove(activeClass);
+    toggle.setAttribute('aria-expanded', 'false');
+    if (panel) panel.style.maxHeight = null;
+  }
+  function openPanel(container, toggle) {
+    var panel = toggle.nextElementSibling;
+    if (!panel) return;
+    var active = container.querySelectorAll('.' + toggleClass + '.' + activeClass);
+    for (var i = 0; i < active.length; i++) { if (active[i] !== toggle) closePanel(active[i]); }
+    toggle.classList.add(activeClass);
+    toggle.setAttribute('aria-expanded', 'true');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+  }
+  function togglePanel(container, toggle) {
+    if (toggle.classList.contains(activeClass)) closePanel(toggle); else openPanel(container, toggle);
+  }
+
+  Array.prototype.forEach.call(containers, function (container) {
+    var toggles = container.querySelectorAll('.' + toggleClass);
+    Array.prototype.forEach.call(toggles, function (toggle) {
+      uid += 1;
+      var panel = toggle.nextElementSibling;
+      if (!toggle.id) toggle.id = 'accordion-toggle-' + uid;
+      if (!toggle.getAttribute('role')) toggle.setAttribute('role', 'button');
+      if (!toggle.hasAttribute('tabindex')) toggle.setAttribute('tabindex', '0');
+      toggle.setAttribute('aria-expanded', toggle.classList.contains(activeClass) ? 'true' : 'false');
+      if (panel) {
+        if (!panel.id) panel.id = 'accordion-panel-' + uid;
+        panel.setAttribute('role', 'region');
+        panel.setAttribute('aria-labelledby', toggle.id);
+        toggle.setAttribute('aria-controls', panel.id);
+      }
+      toggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); togglePanel(container, toggle); }
+      });
+    });
+  });
+
+  Array.prototype.forEach.call(containers, function (container) {
+    container.addEventListener('click', function (e) {
+      var n = e.target;
+      while (n && n !== container && !n.classList.contains(toggleClass)) n = n.parentNode;
+      if (!n || n === container || !n.classList.contains(toggleClass)) return;
+      if (!n.nextElementSibling) return;
+      togglePanel(container, n);
+    });
+  });
+})();
+//]]></script>

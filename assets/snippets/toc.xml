@@ -1,6 +1,8 @@
 <!-- SNIPPET: Table of Contents otomatis (dari h2/h3 di .post-body)
      Cara pakai: taruh <div id='toc'></div> di postFull (halaman item),
-     dan script ini sebelum </body>. Tampil hanya jika ada heading. -->
+     dan script ini sebelum </body>. Tampil hanya jika ada heading.
+     Termasuk: satu heading, smooth scroll, scroll-margin.
+     Di template Blogger, tempat akhir body mungkin `&lt;!--</body>--&gt;&lt;/body&gt;`. -->
 
 <div class='toc' id='toc' aria-label='Daftar isi'></div>
 
@@ -32,6 +34,10 @@
 //]]></script>
 
 <!-- CSS saran:
+html { scroll-behavior: smooth; }
+.post-body h2, .post-body h3 { scroll-margin-top: calc(var(--header-height, 60px) + 20px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 .toc { border: 1px solid var(--border); padding: 14px 16px; border-radius: 8px; margin: 16px 0; background: #fafafa; }
 .toc-title { font-weight: 700; margin: 0 0 8px; }
 .toc-list { margin: 0; padding-left: 18px; }

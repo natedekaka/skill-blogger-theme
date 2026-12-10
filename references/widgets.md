@@ -162,8 +162,15 @@ mati (progressive enhancement), atau gunakan CSS-only fallback.
 
 - **Breadcrumb:** tampil di post/page/label/search (lihat `assets/snippets/breadcrumb.xml`).
 - **Related posts:** berbasis label, ambil via feed JSON (lihat snippet).
-- **Share:** tautan share tanpa JS berat (intent URL) — lihat snippet.
-- **TOC:** bangun dari heading `h2/h3` di body post (JS kecil) — lihat snippet.
+- **Share:** tautan share tanpa JS berat (intent URL) — `share-buttons.xml`.
+- **Share perluasan:** copy-link, native share, LinkedIn — `share-buttons-extra.xml`.
+- **TOC:** bangun dari heading `h2/h3`, satu heading, smooth scroll, scroll-margin — `toc.xml`.
+- **Accordion + ARIA + keyboard** — `accordion-aria.xml`; perbaiki `.lenght` → `.length`.
+- **FAQ schema.org FAQPage** dari accordion/details/FAQ di `.post-body` — `faq-schema-jsonld.xml`.
+- **Reading progress** bar scroll — `reading-progress.xml`.
+- **Print button + `@media print`** — `print-button.xml`.
+- **Responsive table wrapping + auto lazy iframe** — `responsive-table-lazy-iframe.xml`.
+- **Social links** header/footer + iconfont — `social-links.xml`.
 
 ## 6. Praktik widget
 

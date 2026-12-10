@@ -38,6 +38,8 @@ Dipakai untuk mendeteksi jenis halaman (paling andal di tema modern):
 | `data:blog.pageTitle` | judul halaman (blog + konteks) |
 | `data:blog.url` | URL saat ini |
 | `data:blog.homepageUrl` | URL beranda |
+| `data:blog.canonicalUrl` | URL kanonik halaman saat ini |
+| `data:blog.canonicalHomepageUrl` | URL kanonik beranda |
 | `data:blog.blogId` | id numerik blog |
 | `data:blog.locale` | locale (mis. `id`, `en`) |
 | `data:blog.languageDirection` | `ltr` / `rtl` |

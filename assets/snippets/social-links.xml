@@ -1,0 +1,17 @@
+<!-- SNIPPET: Social links (footer/header). Icons dari iconfont Blogger template; ganti href='#' dengan URL profil kamu. -->
+<div class='social-links' aria-label='Tautan sosial'>
+  <a class='social-link' href='#' aria-label='Facebook' rel='noopener' target='_blank'><i class='icon-facebook' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='X' rel='noopener' target='_blank'><i class='icon-twitter' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='Instagram' rel='noopener' target='_blank'><i class='icon-instagram' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='YouTube' rel='noopener' target='_blank'><i class='icon-youtube' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='LinkedIn' rel='noopener' target='_blank'><i class='icon-linkedin' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='Telegram' rel='noopener' target='_blank'><i class='icon-telegram' aria-hidden='true'></i></a>
+  <a class='social-link' href='#' aria-label='WhatsApp' rel='noopener' target='_blank'><i class='icon-whatsapp' aria-hidden='true'></i></a>
+</div>
+
+<!-- CSS -->
+<!--
+.social-links { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:1rem 0; }
+.social-link { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--secondary-background,#f8f8f8); color:inherit; border:1px solid var(--border-color,rgba(0,0,0,.1)); }
+.social-link:hover { background:var(--color-scheme-bg, currentColor); color:#fff; }
+-->

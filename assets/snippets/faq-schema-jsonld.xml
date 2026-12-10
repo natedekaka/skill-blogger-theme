@@ -1,0 +1,80 @@
+<!-- SNIPPET: FAQPage schema.org JSON-LD dari FAQ yang sudah terlihat di .post-body
+
+Scan pola:
+1. accordion `.accordion-toggle` + `.accordion-content` (tema kerap pakai)
+2. `<details><summary>` native
+3. `.faq-item` + `.faq-question` + `.faq-answer` (atau `.faq`, `.faq-q`, `.faq-a`, h3/h4 + p)
+
+Cara pakai: script sebelum </body>; Q&A harus benar-benar tampil di halaman. Hindari schema kosong. -->
+
+<script>//<![CDATA[
+(function () {
+  var body = document.querySelector('.post-body');
+  if (!body) return;
+
+  function faqText(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function faqAnswer(el) { return el ? (el.innerHTML || el.textContent || '').trim() : ''; }
+
+  function collectFaqPairs() {
+    var scope = body.querySelector('.faq-section') || body;
+    var pairs = [];
+
+    var toggles = scope.querySelectorAll('.accordion-toggle');
+    if (toggles.length) {
+      Array.prototype.forEach.call(toggles, function (toggle) {
+        var question = faqText(toggle);
+        var answerEl = toggle.nextElementSibling;
+        var answer = faqAnswer(answerEl);
+        if (question && answer) pairs.push({ q: question, a: answer });
+      });
+      return pairs;
+    }
+
+    var details = scope.querySelectorAll('details');
+    if (details.length) {
+      Array.prototype.forEach.call(details, function (item) {
+        var summary = item.querySelector('summary');
+        var question = faqText(summary);
+        if (!question) return;
+        var clone = item.cloneNode(true);
+        var summaryClone = clone.querySelector('summary');
+        if (summaryClone && summaryClone.parentNode) summaryClone.parentNode.removeChild(summaryClone);
+        var answer = (clone.innerHTML || clone.textContent || '').trim();
+        if (answer) pairs.push({ q: question, a: answer });
+      });
+      return pairs;
+    }
+
+    var items = scope.querySelectorAll('.faq-item, .faq');
+    Array.prototype.forEach.call(items, function (item) {
+      var qEl = item.querySelector('.faq-question, .faq-q, h3, h4');
+      var aEl = item.querySelector('.faq-answer, .faq-a, p');
+      var question = faqText(qEl);
+      var answer = faqAnswer(aEl);
+      if (question && answer) pairs.push({ q: question, a: answer });
+    });
+    return pairs;
+  }
+
+  var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+  for (var i = 0; i < scripts.length; i++) {
+    if ((scripts[i].textContent || '').indexOf('FAQPage') !== -1) return;
+  }
+
+  var pairs = collectFaqPairs();
+  if (!pairs.length) return;
+
+  var schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': pairs.map(function (p) {
+      return { '@type': 'Question', 'name': p.q, 'acceptedAnswer': { '@type': 'Answer', 'text': p.a } };
+    })
+  };
+  var tag = document.createElement('script');
+  tag.type = 'application/ld+json';
+  tag.setAttribute('data-faq-schema', 'true');
+  tag.textContent = JSON.stringify(schema);
+  document.head.appendChild(tag);
+})();
+//]]></script>

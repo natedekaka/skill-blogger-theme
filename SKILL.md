@@ -170,3 +170,5 @@ Sertakan instruksi singkat:
 - `references/troubleshooting.md` — error umum & checklist verifikasi
 - `templates/starter-minimal.xml` — kerangka tema minimal valid
 - `assets/snippets/` — potongan fitur siap pakai
+  - `breadcrumb.xml`, `dark-mode.xml`, `lazyload-images.xml`, `related-posts.xml`, `schema-jsonld-post.xml`, `share-buttons.xml`, `toc.xml`
+  - `accordion-aria.xml`, `faq-schema-jsonld.xml`, `print-button.xml`, `reading-progress.xml`, `responsive-table-lazy-iframe.xml`, `share-buttons-extra.xml`, `social-links.xml`

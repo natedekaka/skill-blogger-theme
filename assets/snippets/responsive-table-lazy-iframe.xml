@@ -1,0 +1,33 @@
+<!-- SNIPPET: Responsive table wrapping + auto lazy iframe di .post-body -->
+
+<!-- CSS -->
+<!--
+.post-body .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2.5rem 0; }
+.post-body .table-wrap table { margin:0; width:100%; }
+@media print { .post-body .table-wrap { overflow-x:visible !important; } }
+-->
+
+<!-- SCRIPT -->
+<script>//<![CDATA[
+(function () {
+  var body = document.querySelector('.post-body');
+  if (!body) return;
+
+  var tables = body.querySelectorAll('table');
+  Array.prototype.forEach.call(tables, function (table) {
+    var p = table.parentNode;
+    if (!p) return;
+    if (p.classList && p.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    p.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  var frames = body.querySelectorAll('iframe');
+  Array.prototype.forEach.call(frames, function (frame) {
+    if (!frame.hasAttribute('loading')) frame.setAttribute('loading', 'lazy');
+    if (!frame.hasAttribute('title')) frame.setAttribute('title', 'Embedded content');
+  });
+})();
+//]]></script>
